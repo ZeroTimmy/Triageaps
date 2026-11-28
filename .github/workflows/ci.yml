@@ -37,6 +37,6 @@ jobs:
           cache: pip
           cache-dependency-path: Backend/requirements.txt
       - run: pip install -r requirements.txt pytest pip-audit
-      - run: pytest -q
+      - run: python -m pytest -q
       - run: pip-audit -r requirements.txt
         continue-on-error: true
