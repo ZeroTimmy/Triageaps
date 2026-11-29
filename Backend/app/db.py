@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 
 from .config import settings
 
-url = settings.database_url
+url = settings.database_url.strip().strip('"').strip("'")
 for prefijo in ("postgres://", "postgresql://"):
     if url.startswith(prefijo):
         url = "postgresql+psycopg://" + url[len(prefijo):]
